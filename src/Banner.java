@@ -34,7 +34,6 @@ public class Banner extends JPanel implements Runnable {
     public static void main(String[] args) {
         JFrame frame = new JFrame("Banner");
         Banner banner = new Banner();
-//empty line?
         frame.add(banner);
         frame.setSize(300, 100);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
