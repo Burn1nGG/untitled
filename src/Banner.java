@@ -11,6 +11,7 @@ public class Banner extends JPanel implements Runnable {
         t = new Thread(this);
         stopFlag = false;
         t.start();
+        //int i=0;
     }
 
     public void run() {
@@ -23,11 +24,10 @@ public class Banner extends JPanel implements Runnable {
     }
 
     public void paintComponent(Graphics g) {
-        super.paintComponent(g);
+        super.paintComponent(g); //git
 
         char ch = msg.charAt(0);
         msg = msg.substring(1) + ch;
-
         g.drawString(msg, 50, 30);
     }
 
