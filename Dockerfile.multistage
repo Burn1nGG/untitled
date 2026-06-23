@@ -1,0 +1,33 @@
+FROM eclipse-temurin:17-jdk-slim as builder
+
+WORKDIR /build
+
+# Copy source files
+COPY src/*.java /build/
+
+# Compile Java files
+RUN javac *.java
+
+# Runtime stage
+FROM eclipse-temurin:17-jdk-slim
+
+# Install X11 dependencies for GUI support
+RUN apt-get update && apt-get install -y \
+    libx11-6 \
+    libxext6 \
+    libxrender1 \
+    libfontconfig1 \
+    fontconfig \
+    fonts-dejavu \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy compiled classes from builder
+COPY --from=builder /build/*.class /app/
+
+# Set display environment for X11 forwarding
+ENV DISPLAY=:0
+
+# Entry point to run the application
+CMD ["java", "-cp", ".", "Main"]

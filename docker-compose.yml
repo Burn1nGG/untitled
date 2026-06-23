@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  banner-app:
+    build: .
+    container_name: banner-app
+    environment:
+      - DISPLAY=:0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
